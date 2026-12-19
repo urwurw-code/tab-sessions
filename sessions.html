@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Sessions — таблица сессий</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="sessions.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <rect x="4" y="6" width="24" height="6" rx="2" fill="#fff" opacity=".95" />
+              <rect x="4" y="14" width="19" height="6" rx="2" fill="#fff" opacity=".72" />
+              <rect x="4" y="22" width="14" height="4" rx="2" fill="#fff" opacity=".5" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1>Tab Sessions</h1>
+            <p>Локальные сессии вкладок</p>
+          </div>
+        </div>
+
+        <label class="search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Поиск по сессиям и вкладкам…"
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Поиск по сессиям"
+          />
+          <kbd class="search-kbd">/</kbd>
+        </label>
+
+        <div class="topbar-actions">
+          <button id="new-session" class="btn primary" type="button">
+            Сохранить вкладки
+          </button>
+          <button
+            id="open-settings"
+            class="icon-btn settings-button"
+            type="button"
+            title="Настройки"
+            aria-label="Настройки"
+          ></button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar" aria-label="Список сессий">
+          <div class="sidebar-head">
+            <span>Сессии</span>
+            <span id="session-count" class="badge">0</span>
+          </div>
+          <div id="session-list" class="session-list" role="list"></div>
+          <div class="sidebar-foot">
+            <span id="storage-info">Локальное хранилище</span>
+            <button id="export-all" class="link-btn" type="button">Экспорт</button>
+          </div>
+        </aside>
+
+        <section id="detail" class="detail" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <div class="dialog-head">
+        <div>
+          <h2 id="settings-title">Настройки</h2>
+          <p>Поведение при открытии сессий и работа с данными.</p>
+        </div>
+        <button id="close-settings" class="icon-btn" type="button" aria-label="Закрыть настройки"></button>
+      </div>
+
+      <div class="dialog-body">
+        <label class="setting-row">
+          <span class="setting-text">
+            <span class="setting-name">Режим открытия по умолчанию</span>
+            <span class="setting-desc">Используется при клике по сессии во всплывающем окне.</span>
+          </span>
+          <select id="setting-mode" class="input setting-select">
+            <option value="replace">Заменить вкладки</option>
+            <option value="newWindow">Новое окно</option>
+            <option value="append">Добавить к текущим</option>
+          </select>
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-text">
+            <span class="setting-name">Восстанавливать закреплённые вкладки</span>
+            <span class="setting-desc">Закреплённые вкладки снова окажутся закреплёнными.</span>
+          </span>
+          <span class="switch">
+            <input id="setting-pinned" type="checkbox" />
+            <span class="track"></span>
+          </span>
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-text">
+            <span class="setting-name">Закреплять новые вкладки</span>
+            <span class="setting-desc">Вкладки, добавленные вручную в редакторе, сразу будут закреплёнными.</span>
+          </span>
+          <span class="switch">
+            <input id="setting-pin-new" type="checkbox" />
+            <span class="track"></span>
+          </span>
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-text">
+            <span class="setting-name">Восстанавливать группы вкладок</span>
+            <span class="setting-desc">Названия, цвета и свёрнутость групп сохраняются.</span>
+          </span>
+          <span class="switch">
+            <input id="setting-groups" type="checkbox" />
+            <span class="track"></span>
+          </span>
+        </label>
+
+        <label class="setting-row">
+          <span class="setting-text">
+            <span class="setting-name">Резервная копия перед заменой</span>
+            <span class="setting-desc">Текущие вкладки сохраняются как «Предыдущие вкладки».</span>
+          </span>
+          <span class="switch">
+            <input id="setting-backup" type="checkbox" />
+            <span class="track"></span>
+          </span>
+        </label>
+
+        <div class="setting-divider"></div>
+
+        <div class="setting-row static">
+          <span class="setting-text">
+            <span class="setting-name">Данные</span>
+            <span id="storage-detail" class="setting-desc">Таблица хранится в chrome.storage.local.</span>
+          </span>
+          <span class="data-actions">
+            <button id="import-button" class="btn small" type="button">Импорт</button>
+            <button id="export-button" class="btn small" type="button">Экспорт</button>
+          </span>
+        </div>
+
+        <div class="danger-zone">
+          <div>
+            <strong>Удалить все сессии</strong>
+            <p>Действие нельзя отменить. Резервная копия тоже будет удалена.</p>
+          </div>
+          <button id="delete-all" class="btn small danger" type="button">Удалить всё</button>
+        </div>
+      </div>
+
+      <div class="dialog-foot">
+        <span class="shortcut-hint">Изменения сохраняются автоматически</span>
+        <button id="settings-done" class="btn primary" type="button">Готово</button>
+      </div>
+    </dialog>
+
+    <input id="import-file" type="file" accept="application/json,.json" hidden />
+
+    <script type="module" src="sessions.js"></script>
+  </body>
+</html>

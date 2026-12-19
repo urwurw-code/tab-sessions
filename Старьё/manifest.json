@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Sessions — сессии вкладок",
+  "version": "1.0.0",
+  "description": "Автоматическое сохранение открытых вкладок в сессии и их восстановление.",
+  "permissions": ["storage", "tabs", "commands"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Сессии вкладок"
+  },
+  "commands": {
+    "session-switch-next": {
+      "suggested_key": { "default": "Ctrl+Shift+L" },
+      "description": "Переключить на следующую сессию вкладок"
+    },
+    "session-switch-prev": {
+      "suggested_key": { "default": "Ctrl+Shift+K" },
+      "description": "Переключить на предыдущую сессию вкладок"
+    }
+  }
+}

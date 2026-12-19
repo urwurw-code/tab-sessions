@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; padding: 0; }
+  </style>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <div class="app-header">
+      <span class="app-title">Сессии вкладок</span>
+      <button id="btn-new">＋ Новая сессия</button>
+    </div>
+
+    <label id="sync-row" class="sync-row">
+      <input type="checkbox" id="sync-toggle" />
+      <span>Синхронизировать с Google Drive</span>
+    </label>
+
+    <div id="sessions-view">
+      <div id="sessions-list" class="sessions-list"></div>
+    </div>
+
+    <div id="current-view">
+      <div class="current-card">
+        <div class="current-top">
+          <input id="session-name" class="session-name" value="" spellcheck="false" />
+          <div class="current-actions">
+            <button id="btn-restore" class="btn small">Восстановить</button>
+            <button id="btn-duplicate" class="btn small">Дублировать</button>
+            <button id="btn-delete" class="btn small danger">Удалить</button>
+          </div>
+        </div>
+        <div id="tabs-list" class="tabs-list"></div>
+        <div class="add-tab">
+          <input id="new-tab-url" class="input" placeholder="https://example.com — добавить вкладку" spellcheck="false" />
+          <button id="btn-add-tab" class="btn small">Добавить</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="empty-view">
+      <p class="empty-hint">Нет текущей сессии.</p>
+      <button id="btn-new-2" class="btn">Создать сессию</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

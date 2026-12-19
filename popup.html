@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Sessions</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="popup-head">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <rect x="4" y="6" width="24" height="6" rx="2" fill="#fff" opacity=".95" />
+              <rect x="4" y="14" width="19" height="6" rx="2" fill="#fff" opacity=".72" />
+              <rect x="4" y="22" width="14" height="4" rx="2" fill="#fff" opacity=".5" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1>Tab Sessions</h1>
+            <p id="window-meta">Сохранение вкладок в локальные сессии</p>
+          </div>
+        </div>
+        <button
+          id="open-manager"
+          class="icon-btn"
+          type="button"
+          title="Открыть таблицу сессий"
+          aria-label="Открыть таблицу сессий"
+        ></button>
+      </header>
+
+      <section class="save-card">
+        <div class="save-card-head">
+          <span class="save-label">Сохранить текущее окно</span>
+          <span id="tab-count" class="badge">0 вкладок</span>
+        </div>
+        <div class="save-row">
+          <input
+            id="session-name"
+            class="input"
+            type="text"
+            maxlength="120"
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Название новой сессии"
+          />
+          <button id="save-current" class="btn primary" type="button">
+            Сохранить
+          </button>
+        </div>
+        <p class="save-hint">Служебные страницы Chrome не сохраняются.</p>
+      </section>
+
+      <section class="recent">
+        <div class="section-head">
+          <h2>Сессии</h2>
+          <span id="session-total" class="section-meta"></span>
+        </div>
+        <div id="sessions-list" class="sessions-list" role="list"></div>
+      </section>
+
+      <footer class="popup-foot">
+        <button id="all-sessions" class="link-btn" type="button">
+          Все сессии и редактор
+        </button>
+        <span class="shortcut" title="Сохранить вкладки текущего окна">
+          <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd>
+        </span>
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
